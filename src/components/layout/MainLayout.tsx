@@ -1,11 +1,20 @@
 import { Outlet } from "react-router"
 
+import { Footer } from "@/components/layout/Footer"
+import { Navbar } from "@/components/layout/Navbar"
+
 export function MainLayout() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main>
-        <Outlet />
-      </main>
+    <div className="dark">
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <Navbar />
+
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+          <Outlet />
+        </main>
+
+        <Footer />
+      </div>
     </div>
   )
 }
