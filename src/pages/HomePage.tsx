@@ -1,6 +1,7 @@
 import { Link } from "react-router"
 import { Play, Ticket } from "lucide-react"
-
+import { MovieCard } from "@/components/movies/MovieCard"
+import { movies } from "@/data/movies"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,8 +13,10 @@ import {
 } from "@/components/ui/card"
 
 export function HomePage() {
+  const featuredMovies = movies.filter((movie) => movie.featured)
+
   return (
-    <section>
+    <section className="space-y-10">
       <Card className="overflow-hidden border-border bg-card">
         <div className="grid min-h-[420px] items-center gap-8 p-8 md:grid-cols-2 md:p-12">
           <CardHeader className="p-0">
@@ -56,6 +59,29 @@ export function HomePage() {
           </Card>
         </div>
       </Card>
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Películas destacadas
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Selecciona una película para revisar sus detalles.
+            </p>
+          </div>
+
+          <Button variant="outline" asChild>
+            <Link to="/movies">Ver todas</Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredMovies.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+        </div>
+      </section>
     </section>
   )
 }
